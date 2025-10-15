@@ -25,7 +25,17 @@ class ImageOptimizer extends Component
     public function render()
     {
         return view('livewire.image-optimizer')
-            ->layout('components.layouts.app');
+            ->layout('components.layouts.app', [
+                'title' => 'Image Compression Tool - Optimize Your Images Online',
+                'metaDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality. Fast, secure, and no registration required.',
+                'metaKeywords' => 'image compression, image optimizer, compress images, reduce image size, online image compression, free image compressor',
+                'ogTitle' => 'Image Compression Tool - Optimize Your Images Online',
+                'ogDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
+                'twitterTitle' => 'Image Compression Tool - Optimize Your Images Online',
+                'twitterDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
+                'canonical' => url('/image'),
+                'robots' => 'index, follow'
+            ]);
     }
     public function save()
     {

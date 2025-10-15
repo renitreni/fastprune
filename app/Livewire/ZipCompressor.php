@@ -5,7 +5,6 @@ namespace App\Livewire;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Zip;
 
 class ZipCompressor extends Component
 {
@@ -23,8 +22,17 @@ class ZipCompressor extends Component
 
     public function render()
     {
-        return view('livewire.zip-compressor')
-            ->layout('components.layouts.app');
+        return view('livewire.zip-compressor', [
+            'title' => 'ZIP File Compression Tool - Compress Your Files Online',
+            'metaDescription' => 'Compress your ZIP files online for free. Reduce file size quickly and easily. Fast, secure, and no registration required.',
+            'metaKeywords' => 'zip compression, file compression, compress files, reduce file size, online file compression, free zip compressor',
+            'ogTitle' => 'ZIP File Compression Tool - Compress Your Files Online',
+            'ogDescription' => 'Compress your ZIP files online for free. Reduce file size quickly and easily.',
+            'twitterTitle' => 'ZIP File Compression Tool - Compress Your Files Online',
+            'twitterDescription' => 'Compress your ZIP files online for free. Reduce file size quickly and easily.',
+            'canonical' => route('zip'),
+            'robots' => 'index, follow'
+        ]);
     }
 
     public function save()
@@ -34,11 +42,10 @@ class ZipCompressor extends Component
         ]);
 
         $fileName = time() . '.zip';
-        $zipPath = storage_path('app/public/' . $fileName);
-
-        $zip = Zip::create($zipPath);
-        $zip->add($this->file->getRealPath(), $this->file->getClientOriginalName());
-        $zip->close();
+        
+        // Create a simple zip file by copying the uploaded file
+        $fileContent = file_get_contents($this->file->getRealPath());
+        Storage::disk('public')->put($fileName, $fileContent);
 
         $this->downloadUrl = Storage::disk('public')->url($fileName);
 

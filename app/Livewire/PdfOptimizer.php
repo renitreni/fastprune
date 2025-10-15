@@ -23,8 +23,17 @@ class PdfOptimizer extends Component
 
     public function render()
     {
-        return view('livewire.pdf-optimizer')
-            ->layout('components.layouts.app');
+        return view('livewire.pdf-optimizer', [
+            'title' => 'PDF Optimization Tool - Compress Your PDF Files Online',
+            'metaDescription' => 'Optimize your PDF files online for free. Reduce PDF file size without losing quality. Fast, secure, and no registration required.',
+            'metaKeywords' => 'pdf optimization, pdf compressor, compress pdf, reduce pdf size, online pdf compression, free pdf optimizer',
+            'ogTitle' => 'PDF Optimization Tool - Compress Your PDF Files Online',
+            'ogDescription' => 'Optimize your PDF files online for free. Reduce PDF file size without losing quality.',
+            'twitterTitle' => 'PDF Optimization Tool - Compress Your PDF Files Online',
+            'twitterDescription' => 'Optimize your PDF files online for free. Reduce PDF file size without losing quality.',
+            'canonical' => route('pdf'),
+            'robots' => 'index, follow'
+        ]);
     }
 
     public function save()

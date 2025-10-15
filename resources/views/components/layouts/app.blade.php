@@ -6,43 +6,37 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <!-- Primary Meta Tags -->
-    <title>{{ config('app.name') }} - Fast & Free File Compression Online</title>
-
-    <meta name="title"
-        content="{{ config('app.name', 'Laravel') }} - Compress Images & Files Online | Fast & Free File Compression">
-    <meta name="description"
-        content="Compress images, PDFs & files online for free. Reduce size by 80% without quality loss. No signup required - start compressing now!">
-    <meta name="keywords"
-        content="compress files online, image compressor, PDF compressor, reduce file size, optimize images, free compression tool">
+    <title>{{ $title ?? config('app.name') . ' - Fast & Free File Compression Online' }}</title>
+    <meta name="title" content="{{ $metaTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online | Fast & Free File Compression' }}">
+    <meta name="description" content="{{ $metaDescription ?? 'Compress images, PDFs & files online for free. Reduce size by 80% without quality loss. No signup required - start compressing now!' }}">
+    <meta name="keywords" content="{{ $metaKeywords ?? 'compress files online, image compressor, PDF compressor, reduce file size, optimize images, free compression tool' }}">
     <meta name="author" content="{{ config('app.name') }}">
     <meta name="publisher" content="{{ config('app.name') }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{{ $robots ?? 'index, follow' }}">
     <meta name="last-modified" content="{{ now()->toISOString() }}">
     <link rel="alternate" hreflang="en" href="{{ url('/') }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:image:alt" content="File compression tool interface showing before and after file sizes">
-    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="{{ config('app.name', 'Laravel') }} - Compress Images & Files Online">
-    <meta property="og:description"
-        content="Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.">
-    <meta property="og:image" content="{{ asset('vendor/theme/assets/img/og-image.jpg') }}">
+    <meta property="og:title" content="{{ $ogTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
+    <meta property="og:description" content="{{ $ogDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
+    <meta property="og:image" content="{{ $ogImage ?? asset('vendor/theme/assets/img/og-image.jpg') }}">
+    <meta property="og:image:alt" content="{{ $ogImageAlt ?? 'File compression tool interface showing before and after file sizes' }}">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="{{ config('app.name', 'Laravel') }}">
     <meta property="og:locale" content="{{ app()->getLocale() }}">
 
     <!-- Twitter -->
-    <meta name="twitter:site" content="@yourhandle">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="{{ config('app.name', 'Laravel') }} - Compress Images & Files Online">
-    <meta property="twitter:description"
-        content="Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.">
-    <meta property="twitter:image" content="{{ asset('vendor/theme/assets/img/twitter-card.jpg') }}">
-    <meta name="twitter:creator" content="{{ strtolower(config('app.name', 'Laravel')) }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:title" content="{{ $twitterTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
+    <meta name="twitter:description" content="{{ $twitterDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
+    <meta name="twitter:image" content="{{ $twitterImage ?? asset('vendor/theme/assets/img/twitter-card.jpg') }}">
+    <meta name="twitter:creator" content="{{ $twitterCreator ?? '@yourhandle' }}">
 
     <!-- Additional SEO Meta Tags -->
     <meta name="theme-color" content="#0ea5e9">
@@ -55,18 +49,14 @@
     <link href="{{ asset('favicon.ico') }}" rel="icon" sizes="any">
     <link href="{{ asset('favicon.svg') }}" rel="icon" type="image/svg+xml">
     <link href="{{ asset('vendor/theme/assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon" sizes="180x180">
-    <link href="{{ asset('vendor/theme/assets/img/favicon-32x32.png') }}" rel="icon" type="image/png"
-        sizes="32x32">
-    <link href="{{ asset('vendor/theme/assets/img/favicon-16x16.png') }}" rel="icon" type="image/png"
-        sizes="16x16">
+    <link href="{{ asset('vendor/theme/assets/img/favicon-32x32.png') }}" rel="icon" type="image/png" sizes="32x32">
+    <link href="{{ asset('vendor/theme/assets/img/favicon-16x16.png') }}" rel="icon" type="image/png" sizes="16x16">
     <link href="{{ asset('site.webmanifest') }}" rel="manifest">
 
     <!-- Fonts with optimized loading -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
     <!-- Vendor CSS Files with optimized loading -->
     <link href="{{ asset('vendor/theme/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
@@ -78,8 +68,7 @@
     <!-- Main CSS File -->
     <link href="{{ asset('vendor/theme/assets/css/main.css') }}" rel="stylesheet">
 
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
@@ -90,7 +79,6 @@
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     
-    <!-- Structured Data -->
     <!-- Structured Data -->
     <script type="application/ld+json">
     {!! json_encode([
@@ -120,6 +108,7 @@
         ]
     ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    
 </head>
 
 <body class="index-page">

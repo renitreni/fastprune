@@ -26,8 +26,17 @@ class JsCssMinifier extends Component
 
     public function render()
     {
-        return view('livewire.js-css-minifier')
-            ->layout('components.layouts.app');
+        return view('livewire.js-css-minifier', [
+            'title' => 'JS/CSS Minifier Tool - Minify Your Code Online',
+            'metaDescription' => 'Minify your JavaScript and CSS files online for free. Reduce file size and improve website performance. Fast, secure, and no registration required.',
+            'metaKeywords' => 'js minifier, css minifier, minify javascript, minify css, code minification, online minifier, free minifier',
+            'ogTitle' => 'JS/CSS Minifier Tool - Minify Your Code Online',
+            'ogDescription' => 'Minify your JavaScript and CSS files online for free. Reduce file size and improve website performance.',
+            'twitterTitle' => 'JS/CSS Minifier Tool - Minify Your Code Online',
+            'twitterDescription' => 'Minify your JavaScript and CSS files online for free. Reduce file size and improve website performance.',
+            'canonical' => route('minify'),
+            'robots' => 'index, follow'
+        ]);
     }
 
     public function save()
