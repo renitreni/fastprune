@@ -38,6 +38,10 @@
     <meta name="twitter:image" content="{{ $twitterImage ?? asset('vendor/theme/assets/img/twitter-card.jpg') }}">
     <meta name="twitter:creator" content="{{ $twitterCreator ?? '@yourhandle' }}">
 
+    @if (env('GOOGLE_SITE_VERIFICATION'))
+    <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION') }}">
+    @endif
+
     <!-- Additional SEO Meta Tags -->
     <meta name="theme-color" content="#0ea5e9">
     <meta name="msapplication-TileColor" content="#0ea5e9">
