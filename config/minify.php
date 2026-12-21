@@ -92,7 +92,7 @@ return [
     */
     'insert_semicolon' => [
         'css' => env('MINIFY_CSS_SEMICOLON', false),
-        'js'  => env('MINIFY_JS_SEMICOLON', false),
+        'js' => env('MINIFY_JS_SEMICOLON', false),
     ],
 
     /*

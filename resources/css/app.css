@@ -4,8 +4,161 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../**/*.jsx';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-200: #a7f3d0;
+    --color-brand-300: #6ee7b7;
+    --color-brand-400: #34d399;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+    --color-brand-800: #065f46;
+    --color-brand-900: #064e3b;
+}
+
+:root {
+    --fp-bg: #f6f8f7;
+    --fp-surface: #ffffff;
+    --fp-surface-muted: #edf2ef;
+    --fp-border: #dbe3de;
+    --fp-border-strong: #c2cec7;
+    --fp-text: #0c1713;
+    --fp-text-muted: #4b5d55;
+    --fp-accent: #059669;
+    --fp-accent-strong: #047857;
+    --fp-accent-soft: rgba(16, 185, 129, 0.12);
+    --fp-highlight: #d97706;
+    --fp-grid-line: rgba(12, 23, 19, 0.055);
+}
+
+.dark {
+    --fp-bg: #070c0a;
+    --fp-surface: #0e1613;
+    --fp-surface-muted: #14201b;
+    --fp-border: #1e2f28;
+    --fp-border-strong: #2c4339;
+    --fp-text: #ecf3ef;
+    --fp-text-muted: #93aba0;
+    --fp-accent: #34d399;
+    --fp-accent-strong: #10b981;
+    --fp-accent-soft: rgba(52, 211, 153, 0.14);
+    --fp-highlight: #fbbf24;
+    --fp-grid-line: rgba(236, 243, 239, 0.05);
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--fp-bg);
+    color: var(--fp-text);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--fp-bg);
+    color: var(--fp-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+}
+
+.fp-grid-bg {
+    background-image:
+        linear-gradient(to right, var(--fp-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--fp-grid-line) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.fp-radial-glow {
+    background:
+        radial-gradient(65% 55% at 18% 12%, rgba(16, 185, 129, 0.16), transparent 70%),
+        radial-gradient(50% 50% at 85% 20%, rgba(217, 119, 6, 0.09), transparent 70%);
+}
+
+.dark .fp-radial-glow {
+    background:
+        radial-gradient(65% 55% at 18% 12%, rgba(52, 211, 153, 0.18), transparent 70%),
+        radial-gradient(50% 50% at 85% 20%, rgba(251, 191, 36, 0.1), transparent 70%);
+}
+
+.fp-card {
+    background-color: var(--fp-surface);
+    border: 1px solid var(--fp-border);
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.fp-card-interactive:hover {
+    border-color: var(--fp-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgba(5, 150, 105, 0.45);
+}
+
+@keyframes fp-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fp-reveal {
+    animation: fp-fade-up 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fp-reveal-delay-1 {
+    animation-delay: 80ms;
+}
+
+.fp-reveal-delay-2 {
+    animation-delay: 160ms;
+}
+
+.fp-reveal-delay-3 {
+    animation-delay: 240ms;
+}
+
+/* Range slider styling for interactive compression preview */
+input[type='range'].fp-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--fp-border);
+    outline: none;
+}
+
+input[type='range'].fp-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--fp-accent);
+    border: 3px solid var(--fp-surface);
+    box-shadow: 0 0 0 1.5px var(--fp-accent);
+    cursor: pointer;
+}
+
+input[type='range'].fp-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--fp-accent);
+    border: 3px solid var(--fp-surface);
+    box-shadow: 0 0 0 1.5px var(--fp-accent);
+    cursor: pointer;
 }

@@ -23,10 +23,16 @@ it('contains all expected page URLs in sitemap', function () {
         '/zip',
         '/pdf',
         '/minify',
+        '/privacy',
+        '/terms',
+        '/cookies',
+        '/refund',
+        '/about',
+        '/contact',
     ];
 
     foreach ($expectedUrls as $url) {
-        expect($content)->toContain(config('app.url') . $url);
+        expect($content)->toContain(config('app.url').$url);
     }
 
     // Check required sitemap elements
@@ -47,4 +53,7 @@ it('uses the correct base URL from app config', function () {
     expect($content)->toContain('https://example.com/zip');
     expect($content)->toContain('https://example.com/pdf');
     expect($content)->toContain('https://example.com/minify');
+    expect($content)->toContain('https://example.com/privacy');
+    expect($content)->toContain('https://example.com/terms');
+    expect($content)->toContain('https://example.com/contact');
 });

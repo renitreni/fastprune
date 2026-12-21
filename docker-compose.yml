@@ -57,7 +57,7 @@ services:
       - .:/var/www/html
       - ./docker/nginx/conf.d:/etc/nginx/conf.d
     ports:
-      - "80:80"
+      - "8080:80"
     networks:
       - laravel-net
     depends_on:
@@ -75,6 +75,9 @@ services:
     depends_on:
       app:
         condition: service_started
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
     networks:
       - laravel-net
 
