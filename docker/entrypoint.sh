@@ -2,6 +2,9 @@
 
 echo "Starting Laravel bootstrap process..."
 
+# Generate application key if missing
+php artisan key:generate --ansi
+
 # Clear and cache config
 php artisan config:clear
 php artisan config:cache
@@ -15,9 +18,9 @@ php artisan storage:link || echo "Symlink already exists or failed"
 # Start cron
 service cron start
 
-# Start PHP-FPM
-service php8.3-fpm start
+# PHP-FPM is managed by Supervisor; do not start it here to avoid a port conflict.
 
 # Start Supervisor
 echo "Starting Supervisor..."
 exec /usr/bin/supervisord -n -c /etc/supervisor/conf.d/supervisord.conf
+

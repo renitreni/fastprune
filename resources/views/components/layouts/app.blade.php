@@ -6,22 +6,22 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <!-- Primary Meta Tags -->
-    <title>{{ $title ?? config('app.name') . ' - Fast & Free File Compression Online' }}</title>
-    <meta name="title" content="{{ $metaTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online | Fast & Free File Compression' }}">
-    <meta name="description" content="{{ $metaDescription ?? 'Compress images, PDFs & files online for free. Reduce size by 80% without quality loss. No signup required - start compressing now!' }}">
-    <meta name="keywords" content="{{ $metaKeywords ?? 'compress files online, image compressor, PDF compressor, reduce file size, optimize images, free compression tool' }}">
+    <title>{{ $pageMetadata['title'] ?? $title ?? config('app.name') . ' - Fast & Free File Compression Online' }}</title>
+    <meta name="title" content="{{ $pageMetadata['metaTitle'] ?? $metaTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online | Fast & Free File Compression' }}">
+    <meta name="description" content="{{ $pageMetadata['metaDescription'] ?? $metaDescription ?? 'Compress images, PDFs & files online for free. Reduce size by 80% without quality loss. No signup required - start compressing now!' }}">
+    <meta name="keywords" content="{{ $pageMetadata['metaKeywords'] ?? $metaKeywords ?? 'compress files online, image compressor, PDF compressor, reduce file size, optimize images, free compression tool' }}">
     <meta name="author" content="{{ config('app.name') }}">
     <meta name="publisher" content="{{ config('app.name') }}">
-    <meta name="robots" content="{{ $robots ?? 'index, follow' }}">
+    <meta name="robots" content="{{ $pageMetadata['robots'] ?? $robots ?? 'index, follow' }}">
     <meta name="last-modified" content="{{ now()->toISOString() }}">
     <link rel="alternate" hreflang="en" href="{{ url('/') }}">
-    <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
+    <link rel="canonical" href="{{ $pageMetadata['canonical'] ?? $canonical ?? url()->current() }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="{{ $ogTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
-    <meta property="og:description" content="{{ $ogDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
+    <meta property="og:title" content="{{ $pageMetadata['ogTitle'] ?? $ogTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
+    <meta property="og:description" content="{{ $pageMetadata['ogDescription'] ?? $ogDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
     <meta property="og:image" content="{{ $ogImage ?? asset('vendor/theme/assets/img/og-image.jpg') }}">
     <meta property="og:image:alt" content="{{ $ogImageAlt ?? 'File compression tool interface showing before and after file sizes' }}">
     <meta property="og:image:type" content="image/jpeg">
@@ -33,10 +33,14 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="{{ $twitterTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
-    <meta name="twitter:description" content="{{ $twitterDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
+    <meta name="twitter:title" content="{{ $pageMetadata['twitterTitle'] ?? $twitterTitle ?? config('app.name', 'Laravel') . ' - Compress Images & Files Online' }}">
+    <meta name="twitter:description" content="{{ $pageMetadata['twitterDescription'] ?? $twitterDescription ?? 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.' }}">
     <meta name="twitter:image" content="{{ $twitterImage ?? asset('vendor/theme/assets/img/twitter-card.jpg') }}">
     <meta name="twitter:creator" content="{{ $twitterCreator ?? '@yourhandle' }}">
+
+    @if (env('GOOGLE_SITE_VERIFICATION'))
+    <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION') }}">
+    @endif
 
     <!-- Additional SEO Meta Tags -->
     <meta name="theme-color" content="#0ea5e9">
@@ -56,22 +60,16 @@
     <!-- Fonts with optimized loading -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Vendor CSS Files with optimized loading -->
     <link href="{{ asset('vendor/theme/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/theme/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/theme/assets/vendor/aos/aos.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/theme/assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/theme/assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
     <!-- Main CSS File -->
     <link href="{{ asset('vendor/theme/assets/css/main.css') }}" rel="stylesheet">
-
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
 
     <link rel="preload" href="{{ asset('vendor/theme/assets/css/main.css') }}" as="style">
     <link rel="preload" href="{{ asset('vendor/theme/assets/img/hero-bg-2.jpg') }}" as="image">
@@ -83,28 +81,70 @@
     <script type="application/ld+json">
     {!! json_encode([
         '@context' => 'https://schema.org',
-        '@type' => 'WebApplication',
-        'name' => config('app.name', 'Laravel'),
-        'description' => 'Compress images and files online for free. Reduce file sizes by up to 80% without losing quality.',
-        'url' => url('/'),
-        'applicationCategory' => 'UtilitiesApplication',
-        'operatingSystem' => 'Web Browser',
-        'offers' => [
-            '@type' => 'Offer',
-            'price' => '0',
-            'priceCurrency' => 'USD'
-        ],
-        'featureList' => [
-            'Image compression',
-            'File compression',
-            'PDF optimization',
-            'Bulk processing',
-            'No registration required'
-        ],
-        'publisher' => [
-            '@type' => 'Organization',
-            'name' => config('app.name', 'Laravel'),
-            'url' => url('/')
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => url('/') . '#organization',
+                'name' => config('app.name', 'Fastprune'),
+                'url' => url('/'),
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => asset('vendor/theme/assets/img/logo.png'),
+                    'width' => 140,
+                    'height' => 140
+                ],
+                'description' => 'Free online file compression tools for images, PDFs, ZIP archives, and code minification.',
+                'contactPoint' => [
+                    '@type' => 'ContactPoint',
+                    'telephone' => '',
+                    'contactType' => 'customer service',
+                    'availableLanguage' => ['English'],
+                    'email' => config('mail.from.address', 'support@example.com')
+                ],
+                'sameAs' => []
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => url('/') . '#website',
+                'name' => config('app.name', 'Fastprune'),
+                'url' => url('/'),
+                'publisher' => ['@id' => url('/') . '#organization'],
+                'potentialAction' => [
+                    '@type' => 'SearchAction',
+                    'target' => [
+                        '@type' => 'EntryPoint',
+                        'urlTemplate' => url('/') . '?q={search_term_string}'
+                    ],
+                    'query-input' => 'required name=search_term_string'
+                ]
+            ],
+            [
+                '@type' => 'SoftwareApplication',
+                '@id' => url('/') . '#software',
+                'name' => config('app.name', 'Fastprune'),
+                'description' => 'Compress images, PDFs, ZIP files, and minify JavaScript/CSS online for free. Reduce file sizes by up to 80% without quality loss. No registration required.',
+                'url' => url('/'),
+                'applicationCategory' => 'UtilitiesApplication',
+                'operatingSystem' => 'Web Browser',
+                'offers' => [
+                    '@type' => 'Offer',
+                    'price' => '0',
+                    'priceCurrency' => 'USD',
+                    'availability' => 'https://schema.org/InStock'
+                ],
+                'featureList' => [
+                    'Image compression (JPG, PNG, WebP, GIF, BMP, TIFF, SVG)',
+                    'PDF optimization',
+                    'ZIP file compression',
+                    'JavaScript minification',
+                    'CSS minification',
+                    'No registration required',
+                    'Files auto-deleted after 24 hours'
+                ],
+                'publisher' => ['@id' => url('/') . '#organization'],
+                'permissions' => 'No special permissions required',
+                'browserRequirements' => 'Requires JavaScript and HTTPS'
+            ]
         ]
     ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
@@ -205,7 +245,8 @@
             <div class="tab-content" id="myTabContent" data-aos="fade-up" data-aos-delay="100">
                 <div class="tab-pane fade show active" role="tabpanel">
                     <div class="p-4">
-                        {{ $slot }}
+                        {{ $slot ?? '' }}
+                        @yield('content')
                     </div>
                 </div>
             </div>
@@ -303,21 +344,23 @@
                 <div class="col-lg-2 col-md-3 footer-links">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#hero">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="{{ url('/privacy') }}">Privacy Policy</a></li>
-                        <li><a href="{{ url('/terms') }}">Terms of Service</a></li>
+                        <li><a href="{{ url('/') }}">Home</a></li>
+                        <li><a href="{{ route('about') }}">About</a></li>
+                        <li><a href="{{ route('contact') }}">Contact</a></li>
+                        <li><a href="{{ route('privacy') }}">Privacy Policy</a></li>
+                        <li><a href="{{ route('terms') }}">Terms of Service</a></li>
+                        <li><a href="{{ route('cookies') }}">Cookie Policy</a></li>
+                        <li><a href="{{ route('refund') }}">Refund Policy</a></li>
                     </ul>
                 </div>
 
                 <div class="col-lg-2 col-md-3 footer-links">
                     <h4>Tools</h4>
                     <ul>
-                        <li><a href="{{ url('/compress-image') }}">Image Compressor</a></li>
-                        <li><a href="{{ url('/compress-pdf') }}">PDF Compressor</a></li>
-                        <li><a href="{{ url('/compress-video') }}">Video Compressor</a></li>
-                        <li><a href="{{ url('/batch-compress') }}">Batch Compression</a></li>
+                        <li><a href="{{ route('image') }}">Image Compressor</a></li>
+                        <li><a href="{{ route('pdf') }}">PDF Compressor</a></li>
+                        <li><a href="{{ route('zip') }}">File Compressor (ZIP)</a></li>
+                        <li><a href="{{ route('minify') }}">JS/CSS Minifier</a></li>
                     </ul>
                 </div>
 

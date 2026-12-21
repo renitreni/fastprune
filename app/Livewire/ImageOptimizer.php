@@ -5,14 +5,17 @@ namespace App\Livewire;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
+#[Layout('components.layouts.app')]
 class ImageOptimizer extends Component
 {
     use WithFileUploads;
 
     public $image;
+
     public $downloadUrl;
 
     public function updatedImage()
@@ -22,21 +25,26 @@ class ImageOptimizer extends Component
         ]);
     }
 
+    public function layoutData()
+    {
+        return [
+            'title' => 'Image Compression Tool - Optimize Your Images Online',
+            'metaDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality. Fast, secure, and no registration required.',
+            'metaKeywords' => 'image compression, image optimizer, compress images, reduce image size, online image compression, free image compressor',
+            'ogTitle' => 'Image Compression Tool - Optimize Your Images Online',
+            'ogDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
+            'twitterTitle' => 'Image Compression Tool - Optimize Your Images Online',
+            'twitterDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
+            'canonical' => '/image',
+            'robots' => 'index, follow',
+        ];
+    }
+
     public function render()
     {
-        return view('livewire.image-optimizer')
-            ->layout('components.layouts.app', [
-                'title' => 'Image Compression Tool - Optimize Your Images Online',
-                'metaDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality. Fast, secure, and no registration required.',
-                'metaKeywords' => 'image compression, image optimizer, compress images, reduce image size, online image compression, free image compressor',
-                'ogTitle' => 'Image Compression Tool - Optimize Your Images Online',
-                'ogDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
-                'twitterTitle' => 'Image Compression Tool - Optimize Your Images Online',
-                'twitterDescription' => 'Compress your images online for free. Reduce image file size by up to 80% without losing quality.',
-                'canonical' => url('/image'),
-                'robots' => 'index, follow'
-            ]);
+        return view('livewire.image-optimizer');
     }
+
     public function save()
     {
         $this->validate([
@@ -61,7 +69,7 @@ class ImageOptimizer extends Component
             $encoded = $image->encodeByExtension('jpg', $quality);
         }
 
-        $fileName = time() . '.jpg';
+        $fileName = time().'.jpg';
 
         // Clean up storage before saving new file
         $this->cleanupStorage();
@@ -88,7 +96,7 @@ class ImageOptimizer extends Component
 
         // Get all files with their details
         $files = collect($disk->allFiles())
-            ->filter(function ($file) use ($disk) {
+            ->filter(function ($file) {
                 // Only process image files (optional - adjust extensions as needed)
                 return in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif', 'webp']);
             })
@@ -96,7 +104,7 @@ class ImageOptimizer extends Component
                 return [
                     'path' => $file,
                     'size' => $disk->size($file),
-                    'timestamp' => $disk->lastModified($file)
+                    'timestamp' => $disk->lastModified($file),
                 ];
             })
             ->sortBy('timestamp'); // Sort by oldest first
@@ -126,7 +134,7 @@ class ImageOptimizer extends Component
                 Log::info("Deleted old file: {$file['path']} ({$this->formatBytes($file['size'])})");
             } catch (\Exception $e) {
                 // Log error but continue with cleanup
-                Log::error("Failed to delete file: {$file['path']} - " . $e->getMessage());
+                Log::error("Failed to delete file: {$file['path']} - ".$e->getMessage());
             }
         }
 
@@ -145,6 +153,6 @@ class ImageOptimizer extends Component
             $bytes /= 1024;
         }
 
-        return round($bytes, $precision) . ' ' . $units[$i];
+        return round($bytes, $precision).' '.$units[$i];
     }
 }
