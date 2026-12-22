@@ -79,6 +79,9 @@
     @include('partials.structured-data')
 
     @vite(['resources/css/app.css'])
+    @if (request()->routeIs('image'))
+        @vite('resources/js/image-studio.jsx')
+    @endif
     @include('partials.hallmark-stamp')
 </head>
 
@@ -135,9 +138,13 @@
     @include('partials.tool-header', ['appName' => $appName, 'toolTabs' => $toolTabs])
 
     <main id="main-content" class="flex-1">
-        @include('partials.tool-hero', ['activeTool' => $activeTool, 'toolTabs' => $toolTabs, 'slotContent' => $slotContent])
-        @yield('content')
-        @include('partials.tool-highlights', ['appName' => $appName])
+        @if (request()->routeIs('image'))
+            {!! $slotContent !!}
+        @else
+            @include('partials.tool-hero', ['activeTool' => $activeTool, 'toolTabs' => $toolTabs, 'slotContent' => $slotContent])
+            @yield('content')
+            @include('partials.tool-highlights', ['appName' => $appName])
+        @endif
     </main>
 
     @include('partials.tool-footer', ['appName' => $appName])
