@@ -21,3 +21,26 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
         })),
     });
 }
+
+if (typeof window !== 'undefined' && !('IntersectionObserver' in window)) {
+    class IntersectionObserverStub {
+        constructor(callback) { this.callback = callback; }
+        observe(target) { this.callback([{ isIntersecting: false, target, intersectionRatio: 0 }], this); }
+        unobserve() {}
+        disconnect() {}
+        takeRecords() { return []; }
+    }
+    window.IntersectionObserver = IntersectionObserverStub;
+    globalThis.IntersectionObserver = IntersectionObserverStub;
+}
+
+
+if (typeof window !== 'undefined' && !('ResizeObserver' in window)) {
+    class ResizeObserverStub {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+    }
+    window.ResizeObserver = ResizeObserverStub;
+    globalThis.ResizeObserver = ResizeObserverStub;
+}

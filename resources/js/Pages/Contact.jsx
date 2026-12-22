@@ -37,7 +37,6 @@ export default function Contact({ meta = {} }) {
         <DefaultLayout title={meta.title || `Contact Us - ${appName}`} description={meta.metaDescription}>
             <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
                 <header className="mb-10 text-center">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--fp-accent)]">Support</p>
                     <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">Contact Us</h1>
                     <p className="mt-3 text-base text-[var(--fp-text-muted)]">
                         Have a question or spotted an issue? Send us a message and we&apos;ll get back to you promptly.
@@ -82,7 +81,7 @@ export default function Contact({ meta = {} }) {
                         {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
                     </div>
 
-                    <button type="submit" disabled={processing} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60 cursor-pointer">
+                    <button type="submit" disabled={processing} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-60 cursor-pointer">
                         <Send className="h-4 w-4" aria-hidden="true" />
                         <span>{processing ? 'Sending...' : 'Send Message'}</span>
                     </button>

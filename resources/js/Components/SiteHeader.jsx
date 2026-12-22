@@ -1,102 +1,85 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Menu, Scissors, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 export default function SiteHeader({ appName = 'Fastprune', routes = {}, isDark, onToggleTheme }) {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const page = usePage();
+    const currentPath = (page.url || '/').split('?')[0];
+    const isActive = (href) => currentPath === href;
 
-    const toolLinks = [
+    const links = [
         { label: 'Images', href: routes.image || '/image' },
         { label: 'PDF', href: routes.pdf || '/pdf' },
         { label: 'ZIP', href: routes.zip || '/zip' },
-        { label: 'JS/CSS', href: routes.minify || '/minify' },
+        { label: 'JS / CSS', href: routes.minify || '/minify' },
+        { label: 'About', href: routes.about || '/about' },
+        { label: 'Contact', href: routes.contact || '/contact' },
     ];
 
     return (
-        <header className="sticky top-0 z-40 border-b border-[var(--fp-border)] bg-[var(--fp-bg)]/85 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <header className="fp-nav">
+            <div className="container fp-nav__bar">
                 <Link
                     href={routes.home || '/'}
-                    className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[var(--fp-text)]"
+                    className="fp-brand"
                 >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/30">
+                    <span className="fp-brand__mark">
                         <Scissors className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span>{appName}</span>
                 </Link>
 
-                <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-                    {toolLinks.map((item) => (
-                        <a
+                <nav aria-label="Main navigation" className="fp-navlinks">
+                    {links.map((item) => (
+                        <Link
                             key={item.label}
                             href={item.href}
-                            className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--fp-text-muted)] transition-colors hover:bg-[var(--fp-surface-muted)] hover:text-[var(--fp-text)]"
+                            className="fp-navlink"
+                            aria-current={isActive(item.href) ? 'page' : undefined}
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
-                    <Link
-                        href={routes.about || '/about'}
-                        className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--fp-text-muted)] transition-colors hover:bg-[var(--fp-surface-muted)] hover:text-[var(--fp-text)]"
-                    >
-                        About
-                    </Link>
-                    <Link
-                        href={routes.contact || '/contact'}
-                        className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--fp-text-muted)] transition-colors hover:bg-[var(--fp-surface-muted)] hover:text-[var(--fp-text)]"
-                    >
-                        Contact
-                    </Link>
                 </nav>
 
-                <div className="flex items-center gap-2">
+                <div className="fp-nav__actions">
                     <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
                     <a
                         href={routes.image || '/image'}
-                        className="hidden rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 sm:inline-flex"
+                        className="fp-btn fp-btn--primary fp-btn--small fp-navcta"
                     >
-                        Start Compressing
+                        Compress images
                     </a>
                     <button
                         type="button"
                         onClick={() => setMobileOpen((prev) => !prev)}
                         aria-label="Toggle navigation menu"
                         aria-expanded={mobileOpen}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--fp-border)] bg-[var(--fp-surface)] text-[var(--fp-text)] md:hidden cursor-pointer"
+                        aria-controls="site-mobile-nav"
+                        className="fp-iconbtn fp-navtoggle"
                     >
-                        {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                        {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
             {mobileOpen && (
-                <div className="border-t border-[var(--fp-border)] bg-[var(--fp-surface)] px-4 py-4 md:hidden">
-                    <div className="flex flex-col gap-1">
-                        {toolLinks.map((item) => (
-                            <a
+                <div id="site-mobile-nav" className="fp-mobile">
+                    <nav aria-label="Mobile navigation" className="flex flex-col">
+                        {links.map((item) => (
+                            <Link
                                 key={item.label}
                                 href={item.href}
-                                className="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--fp-text)] hover:bg-[var(--fp-surface-muted)]"
+                                onClick={() => setMobileOpen(false)}
+                                className="text-[var(--color-ink)]"
+                                aria-current={isActive(item.href) ? 'page' : undefined}
                             >
-                                {item.label} Compressor
-                            </a>
+                                {item.label}
+                            </Link>
                         ))}
-                        <Link
-                            href={routes.about || '/about'}
-                            onClick={() => setMobileOpen(false)}
-                            className="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--fp-text)] hover:bg-[var(--fp-surface-muted)]"
-                        >
-                            About
-                        </Link>
-                        <Link
-                            href={routes.contact || '/contact'}
-                            onClick={() => setMobileOpen(false)}
-                            className="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--fp-text)] hover:bg-[var(--fp-surface-muted)]"
-                        >
-                            Contact
-                        </Link>
-                    </div>
+                    </nav>
                 </div>
             )}
         </header>

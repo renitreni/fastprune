@@ -1,0 +1,1 @@
+<style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Blueprint (deal 2/3) · redesign: full · draw: 57aeb4 · hero: Banner · nav: dense sheet bar · footer: letter close · posture: drenched · job: try */</style>

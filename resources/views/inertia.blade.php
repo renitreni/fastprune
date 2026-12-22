@@ -57,6 +57,7 @@
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     @inertiaHead
+    @include('partials.hallmark-stamp')
 </head>
 <body class="min-h-screen antialiased">
     @inertia

@@ -1,0 +1,28 @@
+{
+  "scanned": "2026-12-22",
+  "findings": {
+    "fonts": "Bricolage Grotesque (display), Plus Jakarta Sans (body), JetBrains Mono (mono) — Google Fonts links, resources/views/inertia.blade.php:41 and resources/views/components/layouts/tool.blade.php:64; tokens resources/css/app.css:12-14",
+    "palette": "Emerald accent on tinted grey paper, light + dark custom properties — resources/css/app.css:29-56 (--fp-bg, --fp-surface, --fp-accent, --fp-accent-soft), Tailwind theme at :11-23, plus raw Tailwind palette utilities across components (tolerance to repair: floor 1/74)",
+    "motion": "hand-written CSS keyframes fp-fade-up + fp-reveal delays, resources/css/app.css:137-163; no motion library (package.json)",
+    "spacing": "Tailwind 4 default 4px scale, one container utility .fp-container resources/css/app.css:101-120; no explicit --space-* token scale yet (introduce)",
+    "framework": "Laravel + Livewire 3 + Inertia React 3 + Vite + Tailwind 4 (composer.json:14,18 / package.json:13,22,27-28); four Livewire tool pages use components.layouts.tool, home is Inertia React (app/Livewire/*.php:10-12)"
+  },
+  "brand": {
+    "wordmark": "Fastprune with the Lucide Scissors mark in an emerald tile (resources/views/partials/tool-header.blade.php:9-17, resources/js/Components/SiteHeader.jsx:23-26)",
+    "font_stack": "Bricolage Grotesque + Plus Jakarta Sans, JetBrains Mono as outlier",
+    "accent": "#059669 / #34d399 emerald"
+  },
+  "preserve": [
+    "brand: Fastprune wordmark, scissors mark, Bricolage Grotesque + Plus Jakarta Sans, emerald accent",
+    "every fact and claim already on the five landing pages",
+    "every route, link, form field, handler, wire:model, aria attribute and data-testid",
+    "the four tool pages keep their Livewire workspaces and upload behavior"
+  ],
+  "introduce": [
+    "Hallmark theme and token system (fonts and colour kept as brand, scale rebuilt)",
+    "new page shape and hero composition for home and the four tool routes",
+    "StageShow hero illustration (authored product UI miniature, framed as the compression workspace)",
+    "accessibility repairs required by the Floor (focus-visible, overflow-x clip, reduced motion, token discipline)"
+  ],
+  "notes": "No design.md or .hallmark directory existed. Working tree already holds the previous alignment pass (uncommitted, not stashed): the redesign diff will be read against HEAD."
+}
