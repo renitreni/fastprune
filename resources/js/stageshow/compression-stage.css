@@ -1,0 +1,156 @@
+/* StageShow hero — the Fastprune compression workspace, drawn on the sheet. */
+
+.fp-stage .cs-window {
+    border: 1px solid var(--color-rule);
+}
+
+.fp-stage .cs-body {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 22px 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    overflow: hidden;
+}
+
+.fp-stage .cs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-rule);
+    padding-bottom: 10px;
+}
+.fp-stage .cs-top .ss-tabs {
+    border-bottom: 0;
+    gap: 20px;
+    flex-wrap: nowrap;
+}
+.fp-stage .cs-top .ss-tabs__tab {
+    font-size: 14px;
+    padding-bottom: 4px;
+    white-space: nowrap;
+    color: var(--color-muted);
+}
+.fp-stage .cs-top .ss-tabs__tab[data-on] { color: var(--color-ink); }
+.fp-stage .cs-top .ss-tabs__bar { background: var(--color-accent); height: 2px; bottom: -6px; }
+.fp-stage .cs-limit {
+    flex: none;
+    font-family: var(--font-outlier);
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.fp-stage .cs-work {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+    min-height: 260px;
+}
+
+.fp-stage .cs-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+}
+.fp-stage .cs-file__icon { display: flex; color: var(--color-muted); }
+.fp-stage .cs-file__name { font-weight: 500; }
+.fp-stage .cs-file__size {
+    margin-left: auto;
+    font-family: var(--font-outlier);
+    font-size: 14px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.fp-stage .cs-prompt {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    max-width: 20ch;
+    color: var(--color-ink);
+}
+
+.fp-stage .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 4px;
+}
+.fp-stage .cs-actions .ss-button[data-size='large'] {
+    --ss-button-height: 50px;
+    --ss-button-pad: 16px;
+    font-size: 15px;
+}
+.fp-stage .cs-actions .ss-button[data-size='medium'] { --ss-button-height: 50px; }
+
+.fp-stage .cs-progress { display: grid; gap: 10px; max-width: 420px; }
+.fp-stage .cs-progress__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--color-ink-2);
+}
+.fp-stage .cs-num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+.fp-stage .cs-progress .ss-meter {
+    display: block;
+    height: 10px;
+    background: var(--color-rule-2);
+    overflow: hidden;
+}
+.fp-stage .cs-progress .ss-meter__fill { background: var(--color-accent); }
+
+.fp-stage .cs-result { display: grid; gap: 14px; }
+.fp-stage .cs-result__figures {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-outlier);
+    font-variant-numeric: tabular-nums;
+}
+.fp-stage .cs-result__was { font-size: 17px; color: var(--color-muted); text-decoration: line-through; }
+.fp-stage .cs-result__now { font-size: 34px; font-weight: 500; color: var(--color-ink); letter-spacing: -0.02em; }
+.fp-stage .cs-result__cut {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-accent);
+    margin-left: 4px;
+}
+.fp-stage .cs-saved {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+/* Compact: the same story in one column, no browser-limit line, tighter type. */
+.fp-stage .ss-stage[data-layout='compact'] .cs-body { padding: 12px 14px 0; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-top .ss-tabs { gap: 12px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-top .ss-tabs__tab { font-size: 12.5px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-limit { display: none; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-work { padding-top: 16px; gap: 12px; min-height: 230px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-file { font-size: 15px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-prompt { font-size: 22px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-actions { gap: 12px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-result__now { font-size: 28px; }
+.fp-stage .ss-stage[data-layout='compact'] .cs-actions .ss-button[data-size='large'] {
+    --ss-button-height: 44px;
+    --ss-button-pad: 12px;
+    font-size: 14px;
+}
+.fp-stage .ss-stage[data-layout='compact'] .cs-actions .ss-button[data-size='medium'] { font-size: 12px; }
+
+.fp-stage .cs-again { margin-top: 12px; }
+
+.fp-stage .cs-again .ss-button { --ss-button-height: 50px; }

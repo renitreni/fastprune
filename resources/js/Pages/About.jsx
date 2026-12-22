@@ -19,7 +19,6 @@ export default function About({ meta = {} }) {
         <DefaultLayout title={meta.title || `About ${appName}`} description={meta.metaDescription}>
             <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
                 <header className="mb-12 border-b border-[var(--fp-border)] pb-8">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--fp-accent)]">About</p>
                     <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">About {appName}</h1>
                     <p className="mt-3 text-lg text-[var(--fp-text-muted)]">Your files. Just lighter.</p>
                 </header>
@@ -33,7 +32,7 @@ export default function About({ meta = {} }) {
                     </div>
 
                     <div>
-                        <h2 className="font-display text-2xl font-bold text-[var(--fp-text)]">Our Values</h2>
+                        <h2 className="font-display text-2xl font-bold text-[var(--fp-text)]">What we believe</h2>
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
                             {VALUES.map(({ icon: Icon, title, text }) => (
                                 <div key={title} className="fp-card rounded-xl p-5">
@@ -49,11 +48,11 @@ export default function About({ meta = {} }) {
                         <h2 className="font-display text-xl font-bold text-[var(--fp-text)]">Get in Touch</h2>
                         <p className="mt-2 text-sm">
                             Questions, feedback, or feature requests? Reach out through our{' '}
-                            <Link href={routes.contact || '/contact'} className="font-semibold text-[var(--fp-accent)] hover:underline">
+                            <Link href={routes.contact || '/contact'} className="font-medium text-[var(--fp-accent)] hover:underline">
                                 contact form
                             </Link>{' '}
                             or email{' '}
-                            <a href={`mailto:${email}`} className="font-semibold text-[var(--fp-accent)] hover:underline">
+                            <a href={`mailto:${email}`} className="font-medium text-[var(--fp-accent)] hover:underline">
                                 {email}
                             </a>.
                         </p>

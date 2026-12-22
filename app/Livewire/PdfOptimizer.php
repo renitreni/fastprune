@@ -8,7 +8,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Mostafaznv\PdfOptimizer\PdfOptimizer as PdfOptimizerTool;
 
-#[Layout('components.layouts.app')]
+#[Layout('components.layouts.tool')]
 class PdfOptimizer extends Component
 {
     use WithFileUploads;

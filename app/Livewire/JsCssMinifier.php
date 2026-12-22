@@ -8,7 +8,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use MatthiasMullie\Minify;
 
-#[Layout('components.layouts.app')]
+#[Layout('components.layouts.tool')]
 class JsCssMinifier extends Component
 {
     use WithFileUploads;
