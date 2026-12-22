@@ -61,5 +61,6 @@
 </head>
 <body class="min-h-screen antialiased">
     @inertia
+    @include('partials.navigation-dialog')
 </body>
 </html>
