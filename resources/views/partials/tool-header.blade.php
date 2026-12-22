@@ -2,6 +2,7 @@
     class="fp-nav"
     x-data="{ open: false }"
     x-on:keydown.escape.window="open = false"
+    x-on:fp:nav-dialog-open.window="open = false"
 >
     <div class="container fp-nav__bar">
         <a
@@ -26,11 +27,14 @@
                 <a
                     href="{{ route($tab['route']) }}"
                     class="fp-navlink"
+                    data-nav-dialog="{{ $tab['route'] }}"
+                    aria-haspopup="dialog"
+                    aria-controls="fp-nav-dialog"
                     @if (request()->routeIs($tab['route'])) aria-current="page" @endif
                 >{{ $tab['shortLabel'] }}</a>
             @endforeach
-            <a href="{{ route('about') }}" class="fp-navlink">About</a>
-            <a href="{{ route('contact') }}" class="fp-navlink">Contact</a>
+            <a href="{{ route('about') }}" class="fp-navlink" data-nav-dialog="about" aria-haspopup="dialog" aria-controls="fp-nav-dialog">About</a>
+            <a href="{{ route('contact') }}" class="fp-navlink" data-nav-dialog="contact" aria-haspopup="dialog" aria-controls="fp-nav-dialog">Contact</a>
         </nav>
 
         <div class="fp-nav__actions">
@@ -76,11 +80,14 @@
                 <a
                     href="{{ route($tab['route']) }}"
                     class="text-[var(--color-ink)]"
+                    data-nav-dialog="{{ $tab['route'] }}"
+                    aria-haspopup="dialog"
+                    aria-controls="fp-nav-dialog"
                     @if (request()->routeIs($tab['route'])) aria-current="page" @endif
                 >{{ $tab['label'] }}</a>
             @endforeach
-            <a href="{{ route('about') }}" class="text-[var(--color-ink)]">About</a>
-            <a href="{{ route('contact') }}" class="text-[var(--color-ink)]">Contact</a>
+            <a href="{{ route('about') }}" class="text-[var(--color-ink)]" data-nav-dialog="about" aria-haspopup="dialog" aria-controls="fp-nav-dialog">About</a>
+            <a href="{{ route('contact') }}" class="text-[var(--color-ink)]" data-nav-dialog="contact" aria-haspopup="dialog" aria-controls="fp-nav-dialog">Contact</a>
         </nav>
     </div>
 </header>

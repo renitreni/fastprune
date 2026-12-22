@@ -136,6 +136,7 @@
 <body class="flex min-h-screen flex-col bg-[var(--fp-bg)] text-[var(--fp-text)] antialiased">
 
     @include('partials.tool-header', ['appName' => $appName, 'toolTabs' => $toolTabs])
+    @include('partials.navigation-dialog')
 
     <main id="main-content" class="flex-1">
         @if (request()->routeIs('image'))
@@ -165,4 +166,3 @@
 </body>
 
 </html>
-

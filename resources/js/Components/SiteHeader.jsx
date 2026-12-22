@@ -10,13 +10,29 @@ export default function SiteHeader({ appName = 'Fastprune', routes = {}, isDark,
     const isActive = (href) => currentPath === href;
 
     const links = [
-        { label: 'Images', href: routes.image || '/image' },
-        { label: 'PDF', href: routes.pdf || '/pdf' },
-        { label: 'ZIP', href: routes.zip || '/zip' },
-        { label: 'JS / CSS', href: routes.minify || '/minify' },
-        { label: 'About', href: routes.about || '/about' },
-        { label: 'Contact', href: routes.contact || '/contact' },
+        { key: 'image', label: 'Images', href: routes.image || '/image' },
+        { key: 'pdf', label: 'PDF', href: routes.pdf || '/pdf' },
+        { key: 'zip', label: 'ZIP', href: routes.zip || '/zip' },
+        { key: 'minify', label: 'JS / CSS', href: routes.minify || '/minify' },
+        { key: 'about', label: 'About', href: routes.about || '/about' },
+        { key: 'contact', label: 'Contact', href: routes.contact || '/contact' },
     ];
+
+    const openPreview = (event, key) => {
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) return;
+
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent('fp:open-nav-dialog', {
+            detail: { key, trigger: event.currentTarget },
+        }));
+    };
 
     return (
         <header className="fp-nav">
@@ -37,7 +53,11 @@ export default function SiteHeader({ appName = 'Fastprune', routes = {}, isDark,
                             key={item.label}
                             href={item.href}
                             className="fp-navlink"
+                            data-nav-dialog={item.key}
+                            aria-haspopup="dialog"
+                            aria-controls="fp-nav-dialog"
                             aria-current={isActive(item.href) ? 'page' : undefined}
+                            onClick={(event) => openPreview(event, item.key)}
                         >
                             {item.label}
                         </Link>
@@ -72,8 +92,14 @@ export default function SiteHeader({ appName = 'Fastprune', routes = {}, isDark,
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={(event) => {
+                                    setMobileOpen(false);
+                                    openPreview(event, item.key);
+                                }}
                                 className="text-[var(--color-ink)]"
+                                data-nav-dialog={item.key}
+                                aria-haspopup="dialog"
+                                aria-controls="fp-nav-dialog"
                                 aria-current={isActive(item.href) ? 'page' : undefined}
                             >
                                 {item.label}
