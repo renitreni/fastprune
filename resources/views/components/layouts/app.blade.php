@@ -17,6 +17,8 @@
     <link rel="alternate" hreflang="en" href="{{ url('/') }}">
     <link rel="canonical" href="{{ $pageMetadata['canonical'] ?? $canonical ?? url()->current() }}">
 
+    @include('partials.agent-links')
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -78,77 +80,8 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     
     <!-- Structured Data -->
-    <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@graph' => [
-            [
-                '@type' => 'Organization',
-                '@id' => url('/') . '#organization',
-                'name' => config('app.name', 'Fastprune'),
-                'url' => url('/'),
-                'logo' => [
-                    '@type' => 'ImageObject',
-                    'url' => asset('vendor/theme/assets/img/logo.png'),
-                    'width' => 140,
-                    'height' => 140
-                ],
-                'description' => 'Free online file compression tools for images, PDFs, ZIP archives, and code minification.',
-                'contactPoint' => [
-                    '@type' => 'ContactPoint',
-                    'telephone' => '',
-                    'contactType' => 'customer service',
-                    'availableLanguage' => ['English'],
-                    'email' => config('mail.from.address', 'support@example.com')
-                ],
-                'sameAs' => []
-            ],
-            [
-                '@type' => 'WebSite',
-                '@id' => url('/') . '#website',
-                'name' => config('app.name', 'Fastprune'),
-                'url' => url('/'),
-                'publisher' => ['@id' => url('/') . '#organization'],
-                'potentialAction' => [
-                    '@type' => 'SearchAction',
-                    'target' => [
-                        '@type' => 'EntryPoint',
-                        'urlTemplate' => url('/') . '?q={search_term_string}'
-                    ],
-                    'query-input' => 'required name=search_term_string'
-                ]
-            ],
-            [
-                '@type' => 'SoftwareApplication',
-                '@id' => url('/') . '#software',
-                'name' => config('app.name', 'Fastprune'),
-                'description' => 'Compress images, PDFs, ZIP files, and minify JavaScript/CSS online for free. Reduce file sizes by up to 80% without quality loss. No registration required.',
-                'url' => url('/'),
-                'applicationCategory' => 'UtilitiesApplication',
-                'operatingSystem' => 'Web Browser',
-                'offers' => [
-                    '@type' => 'Offer',
-                    'price' => '0',
-                    'priceCurrency' => 'USD',
-                    'availability' => 'https://schema.org/InStock'
-                ],
-                'featureList' => [
-                    'Image compression (JPG, PNG, WebP, GIF, BMP, TIFF, SVG)',
-                    'PDF optimization',
-                    'ZIP file compression',
-                    'JavaScript minification',
-                    'CSS minification',
-                    'No registration required',
-                    'Files auto-deleted after 24 hours'
-                ],
-                'publisher' => ['@id' => url('/') . '#organization'],
-                'permissions' => 'No special permissions required',
-                'browserRequirements' => 'Requires JavaScript and HTTPS'
-            ]
-        ]
-    ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
-    </script>
-    
+    @include('partials.structured-data')
+
 </head>
 
 <body class="index-page">
@@ -159,7 +92,7 @@
             <a href="{{ url('/') }}" class="logo d-flex align-items-center" aria-label="Homepage">
                 <!-- Uncomment the line below if you also wish to use an image logo -->
                 <!-- <img src="assets/img/logo.png" alt="{{ config('app.name', 'Laravel') }} Logo" width="40" height="40"> -->
-                <h1 class="sitename">{{ config('app.name', 'Laravel') }}</h1>
+                <span class="sitename">{{ config('app.name', 'Laravel') }}</span>
             </a>
 
             <nav id="navmenu" class="navmenu" role="navigation" aria-label="Main navigation">
@@ -193,7 +126,7 @@
                     </div>
 
                     <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-in">
-                        <h1>Your files. Just lighter. With <span>{{ config('app.name', 'Laravel') }}</span></h1>
+                        <h2>Your files. Just lighter. With <span>{{ config('app.name', 'Laravel') }}</span></h2>
                         <p>We help you shrink images and files effortlessly, saving space and boosting speed without
                             losing quality. Compress JPG, PNG, PDF, and more formats online for free.</p>
                         <div class="d-flex">
@@ -394,6 +327,8 @@
 
     <!-- Main JS File -->
     <script src="{{ asset('vendor/theme/assets/js/main.js') }}" defer></script>
+
+    @include('partials.agent-tooling')
 
 </body>
 

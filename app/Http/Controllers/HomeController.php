@@ -21,6 +21,7 @@ class HomeController extends Controller
     {
         return Inertia::render('Home', [
             'meta' => $this->sharedMeta($request),
+            'faq' => config('site.faq', []),
         ]);
     }
 
@@ -80,7 +81,7 @@ class HomeController extends Controller
         Mail::raw(
             "Name: {$validated['name']}\nEmail: {$validated['email']}\nSubject: {$validated['subject']}\n\nMessage:\n{$validated['message']}",
             function ($message) use ($validated) {
-                $message->to(config('mail.from.address', 'support@example.com'))
+                $message->to(config('site.contact_email'))
                     ->subject('Contact Form: '.$validated['subject'])
                     ->replyTo($validated['email'], $validated['name']);
             }

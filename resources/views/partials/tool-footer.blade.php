@@ -23,6 +23,16 @@
                 </svg>
                 <span>Files auto-deleted after 24 hours</span>
             </p>
+            <p class="fp-footer__contact">
+                <a href="mailto:{{ config('site.contact_email') }}">{{ config('site.contact_email') }}</a>
+            </p>
+            @if (! empty(config('site.same_as', [])))
+                <p class="fp-footer__social">
+                    @foreach (config('site.same_as', []) as $profile)
+                        <a href="{{ $profile }}" rel="me noopener" target="_blank">{{ parse_url($profile, PHP_URL_HOST) }}</a>
+                    @endforeach
+                </p>
+            @endif
         </div>
 
         <div class="fp-footer__cols">

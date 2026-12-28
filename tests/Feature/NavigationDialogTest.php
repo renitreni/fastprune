@@ -33,7 +33,7 @@ it('provides popup content for all six navigation links with their real destinat
         ->and($dialogs['contact']['href'])->toBe(route('contact'))
         ->and($dialogs['image']['title'])->toBe('Compress images.')
         ->and($dialogs['image']['action'])->toBe('Open image compressor')
-        ->and($dialogs['contact']['facts'][0]['value'])->toBe(config('mail.from.address'));
+        ->and($dialogs['contact']['facts'][0]['value'])->toBe(config('site.contact_email'));
 });
 
 it('keeps the navigation links as working fallback links without relying on javascript', function () {

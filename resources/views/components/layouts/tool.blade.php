@@ -18,6 +18,8 @@
     <link rel="alternate" hreflang="en" href="{{ url('/') }}">
     <link rel="canonical" href="{{ isset($pageMetadata['canonical']) ? url($pageMetadata['canonical']) : ($canonical ?? url()->current()) }}">
 
+    @include('partials.agent-links')
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -162,6 +164,8 @@
             });
         })();
     </script>
+
+    @include('partials.agent-tooling')
 
 </body>
 

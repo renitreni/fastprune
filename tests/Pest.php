@@ -45,3 +45,44 @@ function something()
 {
     // ..
 }
+
+/**
+ * Decode every JSON-LD block on a page and flatten the @graph nodes.
+ *
+ * @return list<array<string, mixed>>
+ */
+function jsonLdGraph(string $html): array
+{
+    preg_match_all('/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s', $html, $matches);
+
+    $nodes = [];
+
+    foreach ($matches[1] as $json) {
+        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
+        foreach (($data['@graph'] ?? [$data]) as $node) {
+            $nodes[] = $node;
+        }
+    }
+
+    return $nodes;
+}
+
+/**
+ * Find the first JSON-LD node with the given schema.org type.
+ *
+ * @param  list<array<string, mixed>>  $graph
+ * @return array<string, mixed>|null
+ */
+function jsonLdNode(array $graph, string $type): ?array
+{
+    foreach ($graph as $node) {
+        $types = (array) ($node['@type'] ?? []);
+
+        if (in_array($type, $types, true)) {
+            return $node;
+        }
+    }
+
+    return null;
+}

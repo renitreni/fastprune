@@ -50,7 +50,15 @@ export default function Contact({ meta = {} }) {
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="fp-card space-y-5 rounded-2xl p-6 sm:p-8" noValidate>
+                <form
+                    onSubmit={handleSubmit}
+                    method="post"
+                    action={routes.contactSend || '/contact'}
+                    className="fp-card space-y-5 rounded-2xl p-6 sm:p-8"
+                    toolname="send_contact_message"
+                    tooldescription="Send a message to the Fastprune team. Provide a name, email address, subject, and message, then submit the form."
+                    noValidate
+                >
                     <div className="hidden" aria-hidden="true">
                         <label htmlFor="honeypot">Leave blank</label>
                         <input id="honeypot" name="honeypot" type="text" tabIndex={-1} autoComplete="off" value={data.honeypot} onChange={(e) => setData('honeypot', e.target.value)} />

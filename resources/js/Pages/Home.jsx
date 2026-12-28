@@ -13,6 +13,8 @@ export default function Home({ meta = {} }) {
     const page = usePage();
     const appName = page?.props?.app?.name || 'Fastprune';
     const routes = page?.props?.routes || {};
+    const sharedFaq = page?.props?.faq;
+    const faqItems = Array.isArray(sharedFaq) && sharedFaq.length > 0 ? sharedFaq : FAQ_ITEMS;
 
     return (
         <DefaultLayout
@@ -44,7 +46,7 @@ export default function Home({ meta = {} }) {
                     <div className="fp-faq__head">
                         <h2>Frequently asked questions</h2>
                     </div>
-                    <FaqAccordion items={FAQ_ITEMS} />
+                    <FaqAccordion items={faqItems} />
                 </div>
             </section>
 

@@ -132,10 +132,23 @@ class PageMetadata
         ],
     ];
 
+    /**
+     * Resolve the metadata for a named route.
+     *
+     * Exposed so the structured-data and agent-content services reuse the
+     * exact same titles, descriptions, and canonical paths as the <head>.
+     *
+     * @return array<string, string>
+     */
+    public function metadataFor(?string $routeName): array
+    {
+        return $this->metadata[$routeName ?? 'home'] ?? $this->metadata['home'];
+    }
+
     public function handle(Request $request, Closure $next): Response
     {
-        $routeName = $request->route()->getName() ?? 'home';
-        $metadata = $this->metadata[$routeName] ?? $this->metadata['home'];
+        $routeName = $request->route()?->getName() ?? 'home';
+        $metadata = $this->metadataFor($routeName);
 
         // Share metadata with all views
         view()->share('pageMetadata', $metadata);

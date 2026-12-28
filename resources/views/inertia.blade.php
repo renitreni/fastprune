@@ -14,6 +14,8 @@
     <link rel="alternate" hreflang="en" href="{{ url('/') }}">
     <link rel="canonical" href="{{ isset($pageMetadata['canonical']) ? url($pageMetadata['canonical']) : url()->current() }}">
 
+    @include('partials.agent-links')
+
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="{{ $pageMetadata['ogTitle'] ?? config('app.name', 'Fastprune') . ' - Compress Images & Files Online' }}">
@@ -60,7 +62,9 @@
     @include('partials.hallmark-stamp')
 </head>
 <body class="min-h-screen antialiased">
+    @include('partials.noscript-fallback')
     @inertia
     @include('partials.navigation-dialog')
+    @include('partials.agent-tooling')
 </body>
 </html>

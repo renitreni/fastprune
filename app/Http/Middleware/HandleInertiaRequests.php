@@ -32,9 +32,11 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'app' => [
-                'name' => config('app.name', 'Fastprune'),
+                'name' => config('site.name'),
                 'url' => config('app.url'),
-                'contactEmail' => config('mail.from.address', 'support@example.com'),
+                'contactEmail' => config('site.contact_email'),
+                'description' => config('site.short_description'),
+                'sameAs' => array_values(config('site.same_as', [])),
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

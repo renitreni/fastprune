@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\NegotiateMarkdown;
 use App\Http\Middleware\PageMetadata;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -18,6 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
             PageMetadata::class,
             HandleInertiaRequests::class,
+            NegotiateMarkdown::class,
+        ]);
+
+        // The MCP endpoint is a public, stateless JSON-RPC API; it cannot
+        // carry a browser CSRF token.
+        $middleware->validateCsrfTokens(except: [
+            'mcp',
+            '.well-known/*',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

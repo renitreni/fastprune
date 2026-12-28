@@ -1,6 +1,6 @@
 @php
     $dialogItems = config('navigation_popups', []);
-    $contactEmail = config('mail.from.address', 'support@example.com');
+    $contactEmail = config('site.contact_email');
 
     foreach ($dialogItems as $key => &$dialogItem) {
         $dialogItem['href'] = route($dialogItem['route']);

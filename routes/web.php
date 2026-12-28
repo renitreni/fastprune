@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AgentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\McpController;
 use App\Livewire\ImageOptimizer;
 use App\Livewire\JsCssMinifier;
 use App\Livewire\PdfOptimizer;
@@ -25,48 +27,28 @@ Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [HomeController::class, 'sendContact'])->name('contact.send');
 
-// Sitemap
-Route::get('/sitemap.xml', function () {
-    $baseUrl = rtrim(config('app.url'), '/');
-    $pages = [
-        ['url' => '/', 'changefreq' => 'daily', 'priority' => '1.0'],
-        ['url' => '/image', 'changefreq' => 'weekly', 'priority' => '0.9'],
-        ['url' => '/zip', 'changefreq' => 'weekly', 'priority' => '0.9'],
-        ['url' => '/pdf', 'changefreq' => 'weekly', 'priority' => '0.9'],
-        ['url' => '/minify', 'changefreq' => 'weekly', 'priority' => '0.9'],
-        ['url' => '/privacy', 'changefreq' => 'monthly', 'priority' => '0.5'],
-        ['url' => '/terms', 'changefreq' => 'monthly', 'priority' => '0.5'],
-        ['url' => '/cookies', 'changefreq' => 'monthly', 'priority' => '0.5'],
-        ['url' => '/refund', 'changefreq' => 'monthly', 'priority' => '0.5'],
-        ['url' => '/about', 'changefreq' => 'monthly', 'priority' => '0.5'],
-        ['url' => '/contact', 'changefreq' => 'monthly', 'priority' => '0.5'],
-    ];
+/*
+|--------------------------------------------------------------------------
+| Agent discovery resources
+|--------------------------------------------------------------------------
+|
+| Sitemap, robots.txt (including the Content-Signal directive), llms.txt,
+| and Markdown representations of every public page.
+|
+*/
+Route::get('/sitemap.xml', [AgentController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [AgentController::class, 'robots'])->name('robots');
+Route::get('/llms.txt', [AgentController::class, 'llmsTxt'])->name('llms');
+Route::get('/llms-full.txt', [AgentController::class, 'llmsFullTxt'])->name('llms.full');
+Route::get('/index.md', [AgentController::class, 'markdown'])
+    ->defaults('slug', 'home')
+    ->name('markdown.home');
+Route::get('/{page}.md', [AgentController::class, 'markdown'])
+    ->whereIn('page', ['image', 'pdf', 'zip', 'minify', 'about', 'contact', 'privacy', 'terms', 'cookies', 'refund'])
+    ->name('markdown.page');
 
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
-    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
-
-    foreach ($pages as $page) {
-        $xml .= '  <url>'."\n";
-        $xml .= '    <loc>'.$baseUrl.$page['url'].'</loc>'."\n";
-        $xml .= '    <lastmod>'.now()->toISOString().'</lastmod>'."\n";
-        $xml .= '    <changefreq>'.$page['changefreq'].'</changefreq>'."\n";
-        $xml .= '    <priority>'.$page['priority'].'</priority>'."\n";
-        $xml .= '  </url>'."\n";
-    }
-
-    $xml .= '</urlset>';
-
-    return response($xml, 200)
-        ->header('Content-Type', 'application/xml');
-})->name('sitemap');
-
-// Robots.txt
-Route::get('/robots.txt', function () {
-    $baseUrl = rtrim(config('app.url'), '/');
-    $content = "User-agent: *\n";
-    $content .= "Allow: /\n\n";
-    $content .= "Sitemap: {$baseUrl}/sitemap.xml\n";
-
-    return response($content, 200)
-        ->header('Content-Type', 'text/plain');
-})->name('robots');
+// MCP Server Cards and the Streamable HTTP endpoint
+Route::get('/.well-known/mcp/server-card.json', [McpController::class, 'serverCard'])->name('mcp.card.sep1649');
+Route::get('/.well-known/mcp.json', [McpController::class, 'discoveryCard'])->name('mcp.card');
+Route::post('/mcp', [McpController::class, 'handle'])->name('mcp');
+Route::options('/mcp', [McpController::class, 'options'])->name('mcp.options');

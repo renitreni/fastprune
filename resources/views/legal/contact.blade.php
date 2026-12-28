@@ -28,7 +28,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('contact.send') }}" class="contact-form">
+                <form method="POST" action="{{ route('contact.send') }}" class="contact-form" toolname="send_contact_message" tooldescription="Send a message to the Fastprune team. Provide a name, email address, subject, and message, then submit the form.">
                     @csrf
 
                     <!-- Honeypot field - hidden from users, filled by bots -->
