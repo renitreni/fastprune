@@ -37,11 +37,23 @@ APP_URL=https://your-domain.example
 SITE_CONTACT_EMAIL="hello@your-domain.example"
 SITE_SAME_AS="https://github.com/renitreni/fastprune,https://social.example/fastprune"
 SITE_CONTENT_SIGNAL="search=yes, ai-input=yes, ai-train=no"
+# public business identity used by the Organization JSON-LD node
+SITE_BUSINESS_NAME="Your Public Business Name"
+SITE_BUSINESS_PHONE="+1 555 010 1000"
+SITE_BUSINESS_STREET="123 Main St"
+SITE_BUSINESS_CITY="Springfield"
+SITE_BUSINESS_REGION="IL"
+SITE_BUSINESS_POSTAL_CODE="62701"
+SITE_BUSINESS_COUNTRY="US"
+# alternatively, one full address string
+SITE_BUSINESS_ADDRESS=
 # optional, ISO date used for sitemap lastmod and JSON-LD dateModified
 SITE_LAST_MODIFIED=
 ```
 
 `APP_URL` should be the public origin in production so sitemap, `llms.txt`, the server cards, and the MCP endpoint all emit absolute production URLs. When it is left at `localhost`, those resources fall back to the incoming request host.
+
+Hostinger's AI readiness audit requires both a `telephone` and an `address` on the Organization node. Set `SITE_BUSINESS_PHONE` and the address variables above to real, publishable business details; when they are empty the fields are omitted rather than fabricated.
 
 There is intentionally no static `public/robots.txt`; the Laravel route serves it dynamically so the sitemap and content policy use the configured origin.
 

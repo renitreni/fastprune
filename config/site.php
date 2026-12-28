@@ -24,6 +24,29 @@ return [
     'contact_email' => env('SITE_CONTACT_EMAIL', env('MAIL_FROM_ADDRESS', 'hello@fastprune.com')),
 
     /*
+    |--------------------------------------------------------------------------
+    | Public business details
+    |--------------------------------------------------------------------------
+    |
+    | These values fill the Organization JSON-LD node. Hostinger's AI
+    | readiness check (and Google's Organization guidance) requires a public
+    | telephone number and postal address alongside the name and URL. Leave a
+    | value empty when it is not a real, publishable business detail so the
+    | schema never states something the business cannot stand behind.
+    |
+    */
+    'business' => [
+        'name' => env('SITE_BUSINESS_NAME', env('APP_NAME', 'Fastprune')),
+        'telephone' => env('SITE_BUSINESS_PHONE', ''),
+        'street_address' => env('SITE_BUSINESS_STREET', ''),
+        'address_locality' => env('SITE_BUSINESS_CITY', ''),
+        'address_region' => env('SITE_BUSINESS_REGION', ''),
+        'postal_code' => env('SITE_BUSINESS_POSTAL_CODE', ''),
+        'address_country' => env('SITE_BUSINESS_COUNTRY', ''),
+        'address' => env('SITE_BUSINESS_ADDRESS', ''),
+    ],
+
+    /*
     | External profiles that confirm this is the same Fastprune entity.
     | Comma-separated environment variable so additional profiles can be added
     | without touching code. The GitHub repository is the canonical source.

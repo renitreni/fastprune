@@ -21,6 +21,9 @@ class StructuredDataService
     {
         $base = SiteUrl::base($request);
         $name = (string) config('site.name');
+        $business = (array) config('site.business', []);
+        $organizationName = trim((string) ($business['name'] ?? ''));
+        $organizationName = $organizationName !== '' ? $organizationName : $name;
         $routeName = $request->route()?->getName() ?? 'home';
         $slug = in_array($routeName, AgentContentService::PAGES, true) ? $routeName : 'home';
         $meta = $this->pageMetadata->metadataFor($slug);
@@ -32,7 +35,7 @@ class StructuredDataService
         $organization = [
             '@type' => 'Organization',
             '@id' => $organizationId,
-            'name' => $name,
+            'name' => $organizationName,
             'url' => $base.'/',
             'logo' => [
                 '@type' => 'ImageObject',
@@ -41,7 +44,7 @@ class StructuredDataService
                 'contentUrl' => $base.'/vendor/theme/assets/img/logo.png',
                 'width' => 140,
                 'height' => 140,
-                'caption' => $name,
+                'caption' => $organizationName,
             ],
             'description' => (string) config('site.description'),
             'email' => (string) config('site.contact_email'),
@@ -70,6 +73,19 @@ class StructuredDataService
 
         if ($sameAs !== []) {
             $organization['sameAs'] = $sameAs;
+        }
+
+        $telephone = trim((string) ($business['telephone'] ?? ''));
+
+        if ($telephone !== '') {
+            $organization['telephone'] = $telephone;
+            $organization['contactPoint'][0]['telephone'] = $telephone;
+        }
+
+        $address = $this->postalAddress($business);
+
+        if ($address !== null) {
+            $organization['address'] = $address;
         }
 
         $website = [
@@ -247,5 +263,28 @@ class StructuredDataService
         }
 
         return null;
+    }
+
+    /**
+     * @param  array<string, mixed>  $business
+     * @return array<string, string>|string|null
+     */
+    private function postalAddress(array $business): array|string|null
+    {
+        $parts = array_filter([
+            'streetAddress' => trim((string) ($business['street_address'] ?? '')),
+            'addressLocality' => trim((string) ($business['address_locality'] ?? '')),
+            'addressRegion' => trim((string) ($business['address_region'] ?? '')),
+            'postalCode' => trim((string) ($business['postal_code'] ?? '')),
+            'addressCountry' => trim((string) ($business['address_country'] ?? '')),
+        ], static fn (string $value): bool => $value !== '');
+
+        if ($parts !== []) {
+            return ['@type' => 'PostalAddress'] + $parts;
+        }
+
+        $fullAddress = trim((string) ($business['address'] ?? ''));
+
+        return $fullAddress !== '' ? $fullAddress : null;
     }
 }

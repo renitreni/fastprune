@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Config;
+
 it('publishes a complete organization, website, product, and page graph on the homepage', function () {
     $response = $this->get('/')->assertOk();
     $graph = jsonLdGraph($response->getContent());
@@ -54,6 +56,42 @@ it('publishes a complete organization, website, product, and page graph on the h
     )));
 
     expect($types)->toContain('Organization', 'WebSite', 'WebPage', 'SoftwareApplication', 'BreadcrumbList', 'ItemList', 'FAQPage');
+});
+
+it('publishes a configured business telephone and postal address', function () {
+    Config::set('site.business.telephone', '+63 2 5555 0100');
+    Config::set('site.business.street_address', '123 Example Street');
+    Config::set('site.business.address_locality', 'Manila');
+    Config::set('site.business.address_region', 'Metro Manila');
+    Config::set('site.business.postal_code', '1000');
+    Config::set('site.business.address_country', 'PH');
+
+    $organization = jsonLdNode(jsonLdGraph($this->get('/')->assertOk()->getContent()), 'Organization');
+
+    expect($organization)->not->toBeNull()
+        ->and($organization['telephone'])->toBe('+63 2 5555 0100')
+        ->and($organization['address']['@type'])->toBe('PostalAddress')
+        ->and($organization['address']['streetAddress'])->toBe('123 Example Street')
+        ->and($organization['address']['addressLocality'])->toBe('Manila')
+        ->and($organization['address']['addressRegion'])->toBe('Metro Manila')
+        ->and($organization['address']['postalCode'])->toBe('1000')
+        ->and($organization['address']['addressCountry'])->toBe('PH')
+        ->and($organization['contactPoint'][0]['telephone'])->toBe('+63 2 5555 0100');
+});
+
+it('accepts a single full business address string', function () {
+    Config::set('site.business.telephone', '+1 555 010 1000');
+    Config::set('site.business.street_address', '');
+    Config::set('site.business.address_locality', '');
+    Config::set('site.business.address_region', '');
+    Config::set('site.business.postal_code', '');
+    Config::set('site.business.address_country', '');
+    Config::set('site.business.address', '123 Example Street, Springfield, IL 62701, US');
+
+    $organization = jsonLdNode(jsonLdGraph($this->get('/')->assertOk()->getContent()), 'Organization');
+
+    expect($organization['address'])->toBe('123 Example Street, Springfield, IL 62701, US')
+        ->and($organization['telephone'])->toBe('+1 555 010 1000');
 });
 
 it('publishes a valid entity graph and page metadata on every public page', function (string $path) {
